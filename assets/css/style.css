@@ -1,0 +1,187 @@
+/* ---------- Base ---------- */
+:root {
+  color-scheme: light;
+  --bg: #e5dbdb;
+  --ink: #141012;
+  --red: #b01e2a;
+  --paper: #efe7e6;
+  --card: #f7f2f1;
+  --scene-delay: 2.3s; /* when the envelope fades out and the couple fades in */
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html,
+body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- Main scene: the couple ---------- */
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity .6s var(--scene-delay);
+}
+
+.is-open main { opacity: 1; }
+
+/* Animation frames are stacked; only the one with .on is visible */
+#stage {
+  position: relative;
+  height: min(calc(100svh - 32px), 158vw, 960px);
+  min-height: 320px;
+  max-width: 100%;
+  aspect-ratio: 1110 / 1920;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage img,
+.parrot img,
+.envelope-hint img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+}
+
+#stage img.on,
+.parrot img.on,
+.envelope-hint img.on { visibility: visible; }
+
+/* ---------- Opening scene: the envelope ---------- */
+#envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity .6s var(--scene-delay), visibility 0s calc(var(--scene-delay) + .6s);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#envelope:focus-visible { outline-offset: -10px; }
+
+.is-open #envelope { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.envelope-body {
+  position: relative;
+  width: min(84vw, 430px, calc(80svh - 90px));
+  aspect-ratio: 340 / 230;
+  margin-top: 12vh;
+}
+
+.envelope-body svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.envelope-body g { display: none; }
+.envelope-body g.on { display: inline; }
+.envelope-body .paper { fill: var(--paper); stroke: none; }
+.envelope-body .seal { fill: var(--red); }
+
+.envelope-card {
+  position: absolute;
+  top: 6%;
+  right: 7%;
+  left: 7%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  height: 84%;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px 5px 2px 6px;
+  background: var(--card);
+  transition: transform .9s 1.15s cubic-bezier(.3, .9, .4, 1);
+}
+
+.envelope-card img { align-self: flex-start; width: 74%; height: auto; margin-top: 9%; }
+.is-open .envelope-card { transform: translateY(-42%); }
+
+.envelope-body .envelope-pocket { z-index: 3; }
+
+.envelope-body .envelope-flap {
+  z-index: 4;
+  transform-origin: 50% 4.35%;
+  transition: transform .6s .7s ease-in-out, z-index 0s 1s;
+}
+
+.is-open .envelope-body .envelope-flap { z-index: 1; transform: scaleY(-1); }
+
+.envelope-hint {
+  position: relative;
+  width: min(62vw, 290px);
+  aspect-ratio: 960 / 330;
+  transition: opacity .2s;
+}
+
+.is-open .envelope-hint { opacity: 0; }
+
+/* ---------- Parrot ---------- */
+/* The head sits behind the envelope and the beak in front of it */
+.parrot {
+  position: absolute;
+  top: -23.5%;
+  left: 2%;
+  z-index: -1;
+  width: 95.9%;
+  aspect-ratio: 326 / 290;
+  pointer-events: none;
+}
+
+.parrot-beak { z-index: 5; }
+.parrot-flying { opacity: 0; }
+.is-airborne .parrot-flying { opacity: 1; }
+
+.is-open .parrot-beak,
+.is-airborne .parrot-perched,
+.has-flown .parrot { display: none; }
+
+/* ---------- Confetti ---------- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

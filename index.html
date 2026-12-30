@@ -1,215 +1,57 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Save the date 26.06.27</title>
-<link rel="artifact-thumbnail" href="kapak.png">
-<meta name="claude:search" content="A one-screen animated wedding save the date for 26.06.27. It opens on a hand-drawn sealed envelope held in a grey parrot's beak; at a tap the music starts, the parrot flies up trailing hand-drawn heart and petal confetti, the envelope opens and shows a pen-and-ink couple dancing in time with the parrot on the bride's head, on a dusty pink ground, with a red wax seal, a few red confetti hearts and a red parrot tail as the only colour. Also known as a digital wedding invitation or davetiye.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap">
-<style>
-:root{color-scheme:light;--bg:#e5dbdb;--ink:#141012;--kirmizi:#b01e2a}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Petit Formal Script","Snell Roundhand",cursive;overflow-x:clip}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px);padding:16px}
-/* Çizim: 6 kare üst üste durur, yalnızca .on olan görünür */
-#sahne{position:relative;height:min(calc(100svh - 32px),158vw,960px);min-height:320px;aspect-ratio:1110/1920;max-width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
-#sahne img.on{visibility:visible}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-#konfeti{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
-/* Açılış zarfı */
-#zarf{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;width:100%;padding:16px;border:0;background:var(--bg);color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:opacity .6s 2.3s,visibility 0s 2.9s;-webkit-tap-highlight-color:transparent}
-#zarf:focus-visible{outline-offset:-10px}
-#zarf>div{position:relative;width:min(84vw,430px,calc(80svh - 90px));aspect-ratio:340/230;margin-top:12vh}
-#zarf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#zarf .kagit{fill:#efe7e6;stroke:none}
-#zarf g{display:none}#zarf g.on{display:inline}
-#kart{position:absolute;left:7%;right:7%;top:6%;height:84%;background:#f7f2f1;border:1.5px solid var(--ink);border-radius:3px 5px 2px 6px;z-index:2;display:flex;justify-content:center;transition:transform .9s 1.15s cubic-bezier(.3,.9,.4,1)}
-#kart img{width:74%;height:auto;align-self:flex-start;margin-top:9%}
-#zarf .cep{z-index:3}
-#zarf .kapak{z-index:4;transform-origin:50% 4.35%;transition:transform .6s .7s ease-in-out,z-index 0s 1s}
-/* Papağan: başı zarfın arkasında, gagası önünde; dokununca ucar katmanı havalanır */
-.kus{position:absolute;z-index:-1;left:2%;top:-23.5%;width:95.9%;aspect-ratio:326/290;pointer-events:none}
-.kus img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.kus img.on{visibility:visible}
-.kus.gaga{z-index:5}
-.kus.ucar{opacity:0}.havada .kus.ucar{opacity:1}
-.acik .kus.gaga,.havada .kus.bekler,.bitti .kus{display:none}
-#ipucu{position:relative;width:min(62vw,290px);aspect-ratio:960/330;transition:opacity .2s}
-.acik #zarf{opacity:0;visibility:hidden;pointer-events:none}
-.acik #ipucu{opacity:0}
-.acik #zarf .kapak{transform:scaleY(-1);z-index:1}
-.acik #kart{transform:translateY(-42%)}
-#ipucu img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}#ipucu img.on{visibility:visible}
-main{opacity:0;transition:opacity .6s 2.3s}.acik main{opacity:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <title>Save the date 26.06.27</title>
+  <link rel="artifact-thumbnail" href="assets/images/cover.png">
+  <meta name="claude:search" content="A one-screen animated wedding save the date for 26.06.27. It opens on a hand-drawn sealed envelope held in a grey parrot's beak; at a tap the music starts, the parrot flies up trailing hand-drawn heart and petal confetti, the envelope opens and shows a pen-and-ink couple dancing in time with the parrot on the bride's head, on a dusty pink ground, with a red wax seal, a few red confetti hearts and a red parrot tail as the only colour. Also known as a digital wedding invitation or davetiye.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-<button id="zarf" type="button" aria-label="B. &amp; O. Tap to open">
-  <div>
-    <span class="kus bekler"><img class="on" src="kus1.webp" alt=""><img src="kus2.webp" alt=""><img src="kus3.webp" alt=""></span>
-    <span class="kus ucar"><img class="on" src="ucus1.webp" alt=""><img src="ucus2.webp" alt=""><img src="ucus3.webp" alt=""></span>
-    <svg class="arka" viewBox="0 0 340 230"></svg>
-    <span id="kart"><img src="harfler.webp" alt=""></span>
-    <svg class="cep" viewBox="0 0 340 230"></svg>
-    <svg class="kapak" viewBox="0 0 340 230"></svg>
-    <span class="kus gaga"><img class="on" src="gaga1.webp" alt=""><img src="gaga2.webp" alt=""><img src="gaga3.webp" alt=""></span>
-  </div>
-  <span id="ipucu"><img class="on" src="tap1.webp" alt=""><img src="tap2.webp" alt=""><img src="tap3.webp" alt=""></span>
-</button>
-<main inert>
-  <button id="sahne" type="button" aria-label="B. &amp; O. Save the date, 26.06.27. Müziği ve dansı başlat ya da durdur">
-    <img class="on" src="dans1.webp" alt=""><img src="dans2.webp" alt=""><img src="dans3.webp" alt=""><img src="dans4.webp" alt=""><img src="dans5.webp" alt=""><img src="dans6.webp" alt="">
+  <!-- Opening scene: the parrot holds a sealed envelope -->
+  <button id="envelope" type="button" aria-label="B. &amp; O. Tap to open">
+    <div class="envelope-body">
+      <span class="parrot parrot-perched">
+        <img class="on" src="assets/images/parrot/perched-1.webp" alt="">
+        <img src="assets/images/parrot/perched-2.webp" alt="">
+        <img src="assets/images/parrot/perched-3.webp" alt="">
+      </span>
+      <span class="parrot parrot-flying">
+        <img class="on" src="assets/images/parrot/fly-up.webp" alt="">
+        <img src="assets/images/parrot/fly-mid.webp" alt="">
+        <img src="assets/images/parrot/fly-down.webp" alt="">
+      </span>
+      <svg class="envelope-back" viewBox="0 0 340 230"></svg>
+      <span class="envelope-card"><img src="assets/images/envelope/initials.webp" alt=""></span>
+      <svg class="envelope-pocket" viewBox="0 0 340 230"></svg>
+      <svg class="envelope-flap" viewBox="0 0 340 230"></svg>
+      <span class="parrot parrot-beak">
+        <img class="on" src="assets/images/parrot/beak-1.webp" alt="">
+        <img src="assets/images/parrot/beak-2.webp" alt="">
+        <img src="assets/images/parrot/beak-3.webp" alt="">
+      </span>
+    </div>
+    <span class="envelope-hint">
+      <img class="on" src="assets/images/envelope/tap-to-open-1.webp" alt="">
+      <img src="assets/images/envelope/tap-to-open-2.webp" alt="">
+      <img src="assets/images/envelope/tap-to-open-3.webp" alt="">
+    </span>
   </button>
-</main>
-<audio id="ses" src="muzik-dokunus.mp3" preload="auto"></audio>
-<script>
-{
-  const $ = id => document.getElementById(id);
-  const ses = $('ses'), kareler = [...document.querySelectorAll('#sahne img')];
-  const KARE_SURESI = 0.2; // videodaki hız: saniyede 5 çizim
-  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
-  const PARCA = 24.173;  // şarkının bir turu; dosyada arka arkaya 5 tur var
-  let aktif = 0, dans = false, t0 = 0, sonSes = -1;
 
-  // Dans kendi saatiyle yürür; müzik ilerledikçe saat ona göre ayarlanır.
-  // Telefon müziği duraklatsa ya da geciktirse bile çift dans etmeyi sürdürür.
-  const ciz = () => {
-    if (!dans) return;
-    const simdi = performance.now();
-    if (!ses.paused && ses.currentTime !== sonSes) {
-      sonSes = ses.currentTime;
-      t0 = simdi - (sonSes % PARCA) * 1000;
-    }
-    const k = sakin.matches ? 0 : Math.floor(Math.max(0, simdi - t0) / 1000 / KARE_SURESI) % kareler.length;
-    if (k !== aktif) {
-      kareler[aktif].classList.remove('on');
-      kareler[k].classList.add('on');
-      aktif = k;
-    }
-    requestAnimationFrame(ciz);
-  };
-  const baslat = () => {
-    if (!dans) { dans = true; t0 = performance.now(); requestAnimationFrame(ciz); }
-    return ses.play().catch(() => {});
-  };
-  // Dosya bitince şarkının başına döner.
-  ses.addEventListener('ended', () => { ses.currentTime = 0; baslat(); });
+  <!-- Main scene: the dancing couple -->
+  <main inert>
+    <button id="stage" type="button" aria-label="B. &amp; O. Save the date, 26.06.27. Play or pause the music and the dance">
+      <img class="on" src="assets/images/couple/dance-1.webp" alt="">
+      <img src="assets/images/couple/dance-2.webp" alt="">
+      <img src="assets/images/couple/dance-3.webp" alt="">
+      <img src="assets/images/couple/dance-4.webp" alt="">
+      <img src="assets/images/couple/dance-5.webp" alt="">
+      <img src="assets/images/couple/dance-6.webp" alt="">
+    </button>
+  </main>
 
-  // Çizime dokunmak müziği ve dansı durdurur, tekrar dokunmak sürdürür.
-  $('sahne').addEventListener('click', () => {
-    if (ses.paused) return baslat();
-    dans = false;
-    ses.pause();
-  });
-
-  // Zarf: her katman üç kez, hafif farklı titreklikle çizilir ve sırayla gösterilir.
-  const r = m => (Math.random() - .5) * 2 * m;
-  const cizgi = (...p) => { // p: [x,y] köşeleri; el çizgisi gibi titrek yol
-    let d = '';
-    p.forEach(([x, y], i) => {
-      if (!i) { d = `M${x + r(1)} ${y + r(1)}`; return; }
-      const [a, b] = p[i - 1], n = Math.max(2, Math.round(Math.hypot(x - a, y - b) / 26));
-      for (let j = 1; j <= n; j++) d += `L${(a + (x - a) * j / n + r(.8)).toFixed(1)} ${(b + (y - b) * j / n + r(.8)).toFixed(1)}`;
-    });
-    return `<path d="${d}"/>`;
-  };
-  const say = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const katman = {
-    arka: () => '<path class="kagit" d="M10 10H330V220H10Z"/>' + cizgi([10, 10], [330, 10], [330, 220], [10, 220], [10, 10])
-      + say(46, i => cizgi([14 + i * 6.9, 12], [10 + i * 6.9 + r(2), 34 + (1 - Math.abs(i - 23) / 23) * 78 + r(6)])),
-    cep: () => '<path class="kagit" d="M10 10L170 134L330 10V220H10Z"/>' + cizgi([10, 10], [10, 220], [330, 220], [330, 10])
-      + cizgi([10, 10], [170, 134], [330, 10]) + cizgi([10, 220], [138, 110]) + cizgi([330, 220], [202, 110])
-      + say(15, i => cizgi([330 - i * 7, 217], [330 - i * 7 + 8, 209 - (14 - i) * 1.6 + r(3)]))
-      + say(40, i => cizgi([16 + i * 8, 226 + r(1)], [25 + i * 8, 225 + r(1.5)])),
-    kapak: () => '<path class="kagit" d="M10 10H330L170 142Z"/>' + cizgi([10, 10], [330, 10], [170, 142], [10, 10])
-      + say(17, i => cizgi([318 - i * 8, 22 + i * 6.4], [306 - i * 8 + r(3), 19 + i * 6.2]))
-      + `<path style="fill:var(--kirmizi)" d="M${say(22, i => { const t = i / 22 * 6.283, q = 23 + r(1.3); return `${i ? 'L' : ''}${(170 + q * Math.cos(t)).toFixed(1)} ${(132 + q * Math.sin(t)).toFixed(1)}`; })}Z"/>`
-      + `<path style="fill:#efe7e6;stroke:none" d="M170 ${145 + r(.6)}C${152 + r(1)} 132 ${158 + r(1)} 118 170 127C${182 + r(1)} 118 ${188 + r(1)} 132 170 145Z"/>`
-  };
-  for (const [ad, f] of Object.entries(katman))
-    document.querySelector('#zarf .' + ad).innerHTML = say(3, i => `<g${i ? '' : ' class="on"'}>${f()}</g>`);
-  let z = 0;
-  const titret = sakin.matches ? 0 : setInterval(() => {
-    z = (z + 1) % 3;
-    document.querySelectorAll('#zarf g, #ipucu img, .bekler img, .gaga img').forEach(g => g.classList.toggle('on', [...g.parentNode.children].indexOf(g) === z));
-  }, 200);
-
-  // Papağan yukarı uçar, konfeti kuyruğunun ardından saçılır; saniyede 12 adımlık çizgi film hissi.
-  const sekil = {
-    kalp: c => { c.moveTo(0, 9); c.bezierCurveTo(-13, 0, -9, -11, 0, -4); c.bezierCurveTo(9, -11, 13, 0, 0, 9); },
-    yaprak: c => { c.moveTo(0, -11); c.bezierCurveTo(9, -5, 7, 7, 0, 11); c.bezierCurveTo(-7, 7, -8, -4, 0, -11); c.moveTo(0, -6); c.lineTo(1, 6); },
-    cicek: c => { for (let i = 0; i < 5; i++) { const a = i * 1.2566; c.moveTo(Math.cos(a) * 6 + 4, Math.sin(a) * 6); c.arc(Math.cos(a) * 6, Math.sin(a) * 6, 4, 0, 6.3); } }
-  };
-  const konfeti = () => {
-    const ucan = document.querySelector('.ucar'), bekler = document.querySelector('.bekler'), govde = document.body.classList;
-    if (sakin.matches) { govde.add('bitti'); return; }
-    const tuval = document.createElement('canvas'), c = tuval.getContext('2d');
-    tuval.id = 'konfeti';
-    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
-    tuval.width = W * dpr; tuval.height = H * dpr;
-    document.body.append(tuval);
-    const b = ucan.getBoundingClientRect(), adlar = Object.keys(sekil), kanat = [...ucan.children];
-    const UCUS = 1250, BEKLE = 170, yol = b.bottom + 30;
-    const cikis = Math.min(.6, (.6 * b.height / yol) ** (1 / 1.55)); // kuyruğun zarftan çıktığı an
-    // zamana göre papağanın yeri: önce hafif çöker, sonra hızlanarak yükselir
-    const yer = ms => {
-      if (ms < BEKLE) return [0, Math.sin(ms / BEKLE * 3.14) * b.height * .035, 0];
-      const p = Math.min((ms - BEKLE) / UCUS, 1);
-      return [Math.sin(p * 5) * b.width * .07, -yol * p ** 1.55, Math.sin(p * 5 + 1.2) * 5];
-    };
-    const parca = Array.from({ length: 54 }, (_, i) => ({
-      ad: adlar[i % 3], dogum: BEKLE + UCUS * (cikis + (1 - cikis) * ((i * 7) % 54) / 54), // kırmızılar uçuş boyunca dağılır
-      vx: r(Math.min(W, 700) * .38), vy: -H * (.05 + Math.random() * .3), son: H * (.13 + Math.random() * .12),
-      s: .75 + Math.random() * .75, a: r(3), va: r(3.5), f: Math.random() * 6, dolu: i % 4 === 0, kirmizi: i % 9 === 0 // 54 parçanın 6'sı, hepsi kalp
-    }));
-    const t0 = performance.now(); let onceki = -1, poz = 0;
-    const kare = simdi => {
-      const ms = Math.max(0, simdi - t0);
-      if (ms < BEKLE + UCUS) {
-        const [x, y, d] = yer(ms), yeni = ms < BEKLE ? 0 : [2, 1, 0, 1][Math.floor((ms - BEKLE) / 75) % 4];
-        ucan.style.transform = bekler.style.transform = `translate(${x}px,${y}px) rotate(${d}deg)`;
-        if (y < -b.height * .19) govde.add('havada'); // omuzlar göründü, kanatlar açılır
-        if (yeni !== poz) { kanat[poz].classList.remove('on'); kanat[yeni].classList.add('on'); poz = yeni; }
-      } else govde.add('bitti');
-      const adim = Math.floor((simdi - t0) / 83);
-      if (adim !== onceki) {
-        const dt = Math.min(adim - onceki, 3) * .083; onceki = adim; let kalan = 0;
-        c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-        c.lineWidth = 1.7; c.lineJoin = c.lineCap = 'round'; c.strokeStyle = '#141012';
-        for (const p of parca) {
-          if (ms < p.dogum) { kalan++; continue; }
-          if (p.x === undefined) { const [x, y] = yer(p.dogum); p.x = b.left + b.width * (.5 + r(.13)) + x; p.y = Math.min(b.top + b.height * .85 + y, b.top + b.height * .22); }
-          p.vy = Math.min(p.vy + H * 1.1 * dt, p.son); p.vx *= 1 - .9 * dt; p.f += 2.6 * dt; p.a += p.va * dt;
-          p.x += (p.vx + Math.sin(p.f) * 26) * dt; p.y += p.vy * dt;
-          if (p.y > H + 30) continue;
-          kalan++;
-          c.save(); c.translate(p.x + r(.5), p.y + r(.5)); c.rotate(p.a); c.scale(p.s, p.s * (.55 + .45 * Math.abs(Math.cos(p.f))));
-          c.beginPath(); sekil[p.ad](c);
-          c.fillStyle = p.kirmizi ? '#b01e2a' : p.dolu && p.ad !== 'cicek' ? '#141012' : '#f7f2f1'; c.fill(); c.stroke();
-          if (p.ad === 'cicek') { c.beginPath(); c.arc(0, 0, 2.6, 0, 6.3); c.fillStyle = '#141012'; c.fill(); }
-          c.restore();
-        }
-        if (!kalan) return tuval.remove();
-      }
-      requestAnimationFrame(kare);
-    };
-    requestAnimationFrame(kare);
-  };
-
-  $('zarf').addEventListener('click', () => {
-    if (document.body.classList.contains('acik')) return;
-    // Müzik dokunuş anında başlar; telefonlar sese yalnızca o an izin verir.
-    baslat();
-    document.body.classList.add('acik');
-    konfeti();
-    document.querySelector('main').inert = false;
-    setTimeout(() => { clearInterval(titret); $('sahne').focus({ preventScroll: true }); }, 2950);
-  });
-
-}
-</script>
+  <audio id="music" src="assets/audio/music.mp3" preload="auto"></audio>
 </body>
 </html>
