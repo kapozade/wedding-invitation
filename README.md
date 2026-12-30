@@ -81,5 +81,10 @@ With "reduce motion" turned on, visitors see a still drawing and hear the music.
 
 ## Credits
 
-The original illustration and the music belong to their respective owners.
-Get permission before publishing or reusing them.
+The dancing couple and the music come from
+[this animation on Instagram](https://www.instagram.com/reel/Deg3Zs4uuhE/). The
+drawings were adapted for this invitation; the envelope, the parrot and the
+confetti were added.
+
+All rights to the original illustration and the music remain with their owners.
+They are not licensed for reuse through this repository.
