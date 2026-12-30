@@ -4,30 +4,42 @@ An animated save the date for 26.06.27. A parrot holds a sealed envelope; a tap
 starts the music, the parrot flies off trailing confetti, the envelope opens and
 the couple dances.
 
-Plain HTML, CSS and JavaScript modules. No dependencies and no build step.
+Plain HTML, CSS and JavaScript modules, served and built with [Vite](https://vite.dev).
 
-## Run locally
+## Getting started
 
-JavaScript modules need a web server, so opening `index.html` directly does not work.
+Needs Node.js 20.19 or later, or 22.12 or later.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open <http://localhost:8000>.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts a local server that reloads on every change |
+| `npm run build` | Writes the production site to `dist` |
+| `npm run preview` | Serves the contents of `dist` locally |
+
+To open the page on a phone on the same Wi-Fi, run `npm run dev -- --host`.
+
+To publish, upload the contents of `dist` to any static host.
 
 ## Structure
 
 ```text
 .
 ├── index.html
+├── package.json
+├── vite.config.js
+├── public
+│   └── cover.png            link preview image, copied as is
 └── assets
     ├── audio
     │   └── music.mp3
     ├── css
     │   └── style.css
     ├── images
-    │   ├── cover.png        link preview image
     │   ├── couple           six dance frames
     │   ├── envelope         initials and "Tap to open" lettering
     │   └── parrot           perched, beak and flight frames
