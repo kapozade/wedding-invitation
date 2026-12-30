@@ -23,7 +23,16 @@ npm run dev
 
 To open the page on a phone on the same Wi-Fi, run `npm run dev -- --host`.
 
-To publish, upload the contents of `dist` to any static host.
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages:
+<https://kapozade.github.io/wedding-invitation/>
+
+The workflow is in `.github/workflows/deploy.yml`. In the repository settings,
+the source under **Pages** must be set to **GitHub Actions**.
+
+If the address changes, update the `og:` tags in `index.html`, or link previews
+will stop working.
 
 ## Structure
 
