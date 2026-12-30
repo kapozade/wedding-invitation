@@ -33,7 +33,10 @@ To publish, upload the contents of `dist` to any static host.
 ├── package.json
 ├── vite.config.js
 ├── public
-│   └── cover.png            link preview image, copied as is
+│   ├── cover.png            link preview image
+│   ├── favicon.svg          browser tab icon, with favicon.ico as a fallback
+│   ├── favicon.ico
+│   └── apple-touch-icon.png icon for the iPhone home screen
 └── assets
     ├── audio
     │   └── music.mp3
